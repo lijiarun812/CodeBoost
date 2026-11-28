@@ -197,7 +197,7 @@ py eval\paper_tables.py   # → docs/论文对照与差异分析.md（论文三�
 
 ## 优化线实验结果
 
-> 数据存放位置：`opt/joint-objective`（M0/M1）与 `codex/feedback-experiment-report`（G0–G3）两条分支，**尚未合并进 `main`**；复跑入口在对应分支的 `experiment/` 与 `repro/` 下。
+> 数据已合并进 `main`：G0–G3 见 `experiment/results/`，M0/M1 见 `results/exploratory/m0m1_2026-11-28/`，反馈构造代码见 `optimize/`；两条开发分支（`codex/feedback-experiment-report`、`opt/joint-objective`）保留备查。
 
 ### 1. 反馈粒度递进对照（G0–G3，12 题 × 每组 2 次）
 
@@ -240,7 +240,7 @@ py eval\paper_tables.py   # → docs/论文对照与差异分析.md（论文三�
 6. **无上一代 coder 模型对照臂**：账号权限限制下阿里云未开通 `qwen2.5-coder` 系列，本地亦无 Ollama；改用「轻量档（`deepseek-flash`）vs 三家主力」+ F0–F4 方法消融替代，用于区分「提升来自模型世代」还是「来自反馈方法」。这是已知局限，若需补齐，开通按量计费成本很低；
 7. **优化线样本量小**：G0–G3 为 12 题 × 每题 2 次（独立样本单位是「题」，即 n=12，不是 24）；M0/M1 为 8 题 × 2 次。结论均为方向性，未作显著性宣示；
 8. **优化线两个变量未分离**：M1 同时引入「程序级堆测量」与「空间目标」，+18.75pp 的增益无法归因到其中单一改动；这一条是当前优化线最需要补的实验；
-9. **优化线结果未合并进 `main`**：G0–G3 与 M0/M1 的数据和复跑入口在 `codex/feedback-experiment-report`、`opt/joint-objective` 两条分支上，主线 `main` 不含这些文件。
+9. **优化线的空间维度只作诊断、不作结论**：原始规模下 `MU` 无信号（见第 1 条），`TMU` 按 A.5 定义即 `平均内存 × ET`、与时间共线（见第 2 条），两者都无法支撑独立的「空间收益」结论；因此优化线主线只优化时间，空间仅保留可测性诊断（`diagnostic_only`），不进入结果表。
 
 完整对照表与差异归因见 [`docs/论文对照与差异分析.md`](docs/论文对照与差异分析.md)。
 
